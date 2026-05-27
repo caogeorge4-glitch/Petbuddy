@@ -53,7 +53,8 @@ Page({
           type: 'swim',
           duration: form.duration ? parseFloat(form.duration) : 0,
           note: form.note,
-          createTime: new Date(form.date + 'T12:00:00')
+          createTime: new Date(form.date + 'T12:00:00'),
+          date: form.date  // 新增：日期字符串
         }
       });
       wx.showToast({ title: '已记录', icon: 'success' });

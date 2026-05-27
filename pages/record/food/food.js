@@ -58,6 +58,10 @@ Page({
     const createTime = new Date();
     createTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
 
+    // 生成日期字符串，用于按天查询
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+
     try {
       await db.collection('records').add({
         data: {
@@ -67,7 +71,8 @@ Page({
           brand: form.brand,
           amount: parseFloat(form.amount),
           note: form.note,
-          createTime: createTime
+          createTime: createTime,
+          date: dateStr  // 新增：日期字符串
         }
       });
       wx.showToast({ title: '已记录', icon: 'success' });

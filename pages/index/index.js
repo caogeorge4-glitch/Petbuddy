@@ -48,15 +48,14 @@ Page({
   },
 
   async loadTodayRecords(petId) {
-    const today = new Date();
-    today.setHours(0,0,0,0);
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
+    // 生成今日日期字符串 "2026-05-27"
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 
     const { data } = await db.collection('records')
       .where({
         petId: petId,
-        createTime: db.command.gte(today).and(db.command.lt(tomorrow))
+        date: todayStr  // 按日期字符串查询，避免时区问题
       })
       .orderBy('createTime', 'desc')
       .get();

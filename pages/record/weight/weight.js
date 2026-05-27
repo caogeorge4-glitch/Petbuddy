@@ -46,7 +46,7 @@ Page({
     wx.showLoading({ title: '保存中' });
 
     try {
-      // 同一天去重：先删除旧记录
+      // 先删除当天已有的体重记录
       const dateStart = new Date(form.date + 'T00:00:00');
       const dateEnd = new Date(form.date + 'T23:59:59');
 
@@ -64,17 +64,18 @@ Page({
         }
       }
 
-      // 插入新记录
+      // 保存新记录
       await db.collection('records').add({
         data: {
           petId: form.petId,
           type: 'weight',
           weight: parseFloat(form.weight),
-          createTime: new Date(form.date + 'T12:00:00')
+          createTime: new Date(form.date + 'T12:00:00'),
+          date: form.date  // 新增：日期字符串
         }
       });
 
-      // 同步更新宠物当前体重
+      // 同步更新宠物档案体重
       await db.collection('pets').doc(form.petId).update({
         data: { weight: parseFloat(form.weight) }
       });

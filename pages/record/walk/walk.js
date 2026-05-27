@@ -44,7 +44,7 @@ Page({
   async submit() {
     const { form } = this.data;
     if (!form.petId) return wx.showToast({ title: '请选择宠物', icon: 'none' });
-    if (!form.count) return wx.showToast({ title: '请输入次数', icon: 'none' });
+    if (!form.count) return wx.showToast({ title: '请输入遛狗次数', icon: 'none' });
 
     wx.showLoading({ title: '保存中' });
 
@@ -56,7 +56,8 @@ Page({
           count: parseInt(form.count),
           duration: form.duration ? parseFloat(form.duration) : 0,
           note: form.note,
-          createTime: new Date(form.date + 'T12:00:00')
+          createTime: new Date(form.date + 'T12:00:00'),
+          date: form.date  // 新增：日期字符串
         }
       });
       wx.showToast({ title: '已记录', icon: 'success' });

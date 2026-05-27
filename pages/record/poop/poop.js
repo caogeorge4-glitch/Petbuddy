@@ -80,7 +80,8 @@ Page({
           color: form.color,
           abnormal: form.abnormal,
           note: form.note,
-          createTime: createTime
+          createTime: createTime,
+          date: form.date  // 新增：日期字符串
         }
       });
       wx.showToast({ title: '已记录', icon: 'success' });
