@@ -1,3 +1,4 @@
+const app = getApp();
 const db = wx.cloud.database();
 
 Page({
@@ -29,7 +30,18 @@ Page({
   async loadPets() {
     const { data } = await db.collection('pets').get();
     this.setData({ petList: data });
+
     if (data.length > 0) {
+      const currentId = app.globalData.currentPetId;
+
+      if (currentId) {
+        const idx = data.findIndex(p => p._id === currentId);
+        if (idx !== -1) {
+          this.setData({ petIndex: idx, 'form.petId': currentId });
+          return;
+        }
+      }
+
       this.setData({ 'form.petId': data[0]._id });
     }
   },
@@ -63,7 +75,6 @@ Page({
 
     wx.showLoading({ title: '保存中' });
 
-    const [hours, minutes] = form.time.split(':');
     const createTime = new Date(form.date + 'T' + form.time + ':00');
 
     try {

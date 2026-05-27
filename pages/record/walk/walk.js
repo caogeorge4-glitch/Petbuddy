@@ -1,3 +1,4 @@
+const app = getApp();
 const db = wx.cloud.database();
 
 Page({
@@ -22,7 +23,18 @@ Page({
   async loadPets() {
     const { data } = await db.collection('pets').get();
     this.setData({ petList: data });
+
     if (data.length > 0) {
+      const currentId = app.globalData.currentPetId;
+
+      if (currentId) {
+        const idx = data.findIndex(p => p._id === currentId);
+        if (idx !== -1) {
+          this.setData({ petIndex: idx, 'form.petId': currentId });
+          return;
+        }
+      }
+
       this.setData({ 'form.petId': data[0]._id });
     }
   },
@@ -57,7 +69,7 @@ Page({
           duration: form.duration ? parseFloat(form.duration) : 0,
           note: form.note,
           createTime: new Date(form.date + 'T12:00:00'),
-          date: form.date  // 新增：日期字符串
+          date: form.date
         }
       });
       wx.showToast({ title: '已记录', icon: 'success' });
