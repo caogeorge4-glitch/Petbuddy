@@ -1,8 +1,40 @@
 <view class="container" wx:if="{{pet}}">
+
+  <!-- 顶部操作栏 -->
+  <view class="action-bar">
+    <block wx:if="{{!isEditing}}">
+      <view class="btn-edit" bindtap="toggleEdit">✏️ 编辑资料</view>
+    </block>
+    <block wx:else>
+      <view class="btn-save" bindtap="savePet">✅ 保存</view>
+      <view class="btn-cancel" bindtap="cancelEdit">❌ 取消</view>
+    </block>
+  </view>
+
+  <!-- 宠物卡片 -->
   <view class="card pet-card">
-    <image class="detail-avatar" src="{{pet.avatar || '/images/default-pet.png'}}" bindtap="changeAvatar" mode="aspectFill"/>
+    <image 
+      class="detail-avatar" 
+      src="{{isEditing ? editPet.avatar : pet.avatar || '/images/default-pet.png'}}" 
+      bindtap="changeAvatar" 
+      mode="aspectFill"
+    />
     <view class="avatar-tip" bindtap="changeAvatar">点击更换头像</view>
-    <view class="detail-name">{{pet.name}}</view>
+
+    <!-- 昵称：展示模式 -->
+    <view wx:if="{{!isEditing}}" class="detail-name">{{pet.name}}</view>
+
+    <!-- 昵称：编辑模式 -->
+    <view wx:else class="edit-name-wrap">
+      <input 
+        class="edit-input name-input" 
+        value="{{editPet.name}}" 
+        bindinput="onNameInput"
+        placeholder="请输入宠物昵称"
+        maxlength="20"
+      />
+    </view>
+
     <view class="detail-meta">
       <text class="tag tag-primary">{{pet.species === 'cat' ? '猫咪' : pet.species === 'dog' ? '狗狗' : '其他'}}</text>
       <text class="tag tag-success">{{pet.breed}}</text>
@@ -11,20 +43,37 @@
     </view>
   </view>
 
+  <!-- 信息卡片 -->
   <view class="card info-card">
+
+    <!-- 生日 -->
     <view class="info-row">
       <text class="info-label">生日</text>
-      <text class="info-value">{{pet.birthday || '--'}}</text>
+      <block wx:if="{{!isEditing}}">
+        <text class="info-value">{{pet.birthday || '--'}}</text>
+      </block>
+      <block wx:else>
+        <picker mode="date" value="{{editPet.birthday}}" bindchange="onBirthdayChange">
+          <view class="picker-value {{editPet.birthday ? '' : 'placeholder'}}">
+            {{editPet.birthday || '请选择生日'}}
+          </view>
+        </picker>
+      </block>
     </view>
+
+    <!-- 体重（只读） -->
     <view class="info-row">
       <text class="info-label">体重</text>
       <text class="info-value">{{pet.weight || '--'}} kg</text>
     </view>
+
+    <!-- 绝育状态（只读） -->
     <view class="info-row">
       <text class="info-label">绝育状态</text>
       <text class="info-value">{{pet.sterilized ? '已绝育' : '未绝育'}}</text>
     </view>
   </view>
 
-  <view class="btn-danger" bindtap="deletePet">删除宠物档案</view>
+  <!-- 删除按钮（仅在非编辑模式显示） -->
+  <view wx:if="{{!isEditing}}" class="btn-danger" bindtap="deletePet">删除宠物档案</view>
 </view>
