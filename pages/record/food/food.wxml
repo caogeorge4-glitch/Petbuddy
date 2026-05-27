@@ -28,6 +28,13 @@
     </view>
 
     <view class="form-item">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="picker">{{form.date}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
       <text class="label">时间</text>
       <picker mode="time" value="{{form.time}}" bindchange="onTimeChange">
         <view class="picker">{{form.time}}</view>

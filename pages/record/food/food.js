@@ -9,6 +9,7 @@ Page({
       foodType: 'dry',
       brand: '',
       amount: '',
+      date: '',
       time: '',
       note: ''
     }
@@ -16,8 +17,12 @@ Page({
 
   onLoad() {
     const now = new Date();
+    const date = now.toISOString().split('T')[0];
     const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-    this.setData({ 'form.time': time });
+    this.setData({ 
+      'form.date': date,
+      'form.time': time 
+    });
     this.loadPets();
   },
 
@@ -43,6 +48,10 @@ Page({
     this.setData({ [`form.${field}`]: e.detail.value });
   },
 
+  onDateChange(e) {
+    this.setData({ 'form.date': e.detail.value });
+  },
+
   onTimeChange(e) {
     this.setData({ 'form.time': e.detail.value });
   },
@@ -55,12 +64,7 @@ Page({
     wx.showLoading({ title: '保存中' });
 
     const [hours, minutes] = form.time.split(':');
-    const createTime = new Date();
-    createTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
-
-    // 生成日期字符串，用于按天查询
-    const now = new Date();
-    const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    const createTime = new Date(form.date + 'T' + form.time + ':00');
 
     try {
       await db.collection('records').add({
@@ -72,7 +76,7 @@ Page({
           amount: parseFloat(form.amount),
           note: form.note,
           createTime: createTime,
-          date: dateStr  // 新增：日期字符串
+          date: form.date
         }
       });
       wx.showToast({ title: '已记录', icon: 'success' });
