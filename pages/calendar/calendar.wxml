@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">📅 健康日程</view>
+    <view wx:if="{{schedules.length === 0}}" class="empty-state">暂无日程，点击下方添加</view>
+    <view class="schedule-list" wx:else>
+      <view class="schedule-item {{item.completed ? 'completed' : ''}} {{item.isOverdue ? 'overdue' : ''}}" wx:for="{{schedules}}" wx:key="_id">
+        <view class="schedule-left">
+          <view class="schedule-dot" style="background: {{item.type === 'vaccine' ? '#FF9F43' : item.type === 'deworm' ? '#2ECC71' : '#3498DB'}}"></view>
+          <view class="schedule-info">
+            <text class="schedule-name">{{item.name}}</text>
+            <text class="schedule-date">{{item.dateStr}} {{item.isOverdue ? '(已逾期)' : ''}}</text>
+          </view>
+        </view>
+        <view class="schedule-right">
+          <switch checked="{{item.completed}}" bindchange="toggleComplete" data-id="{{item._id}}" color="#2ECC71"/>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">➕ 添加日程</view>
+    <view class="form-item">
+      <text class="label">宠物</text>
+      <picker bindchange="onPetChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+        <view class="picker">{{petList[petIndex].name || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">类型</text>
+      <view class="radio-group">
+        <view class="radio-item {{newSchedule.type === 'vaccine' ? 'active' : ''}}" bindtap="setType" data-val="vaccine">疫苗</view>
+        <view class="radio-item {{newSchedule.type === 'deworm' ? 'active' : ''}}" bindtap="setType" data-val="deworm">驱虫</view>
+        <view class="radio-item {{newSchedule.type === 'checkup' ? 'active' : ''}}" bindtap="setType" data-val="checkup">体检</view>
+        <view class="radio-item {{newSchedule.type === 'bath' ? 'active' : ''}}" bindtap="setType" data-val="bath">洗澡</view>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="label">名称</text>
+      <input placeholder="例如：猫三联第1针" value="{{newSchedule.name}}" bindinput="onNameInput"/>
+    </view>
+    <view class="form-item">
+      <text class="label">下次日期</text>
+      <picker mode="date" value="{{newSchedule.nextDate}}" bindchange="onDateChange">
+        <view class="picker">{{newSchedule.nextDate || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="btn-primary" bindtap="addSchedule" style="margin-top: 20rpx;">添加</view>
+  </view>
+</view>

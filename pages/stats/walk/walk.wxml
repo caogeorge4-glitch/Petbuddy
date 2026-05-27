@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="card filter-card">
+    <view class="filter-item">
+      <text class="label">宠物</text>
+      <picker bindchange="onPetChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+        <view class="picker">{{petList[petIndex].name || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <text class="label">统计范围</text>
+      <picker bindchange="onRangeChange" value="{{rangeIndex}}" range="{{ranges}}">
+        <view class="picker">{{ranges[rangeIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card summary-card">
+    <view class="summary-item">
+      <text class="sum-label">总次数</text>
+      <text class="sum-value">{{summary.totalCount}}次</text>
+    </view>
+    <view class="summary-item">
+      <text class="sum-label">总时长</text>
+      <text class="sum-value">{{summary.totalDuration}}分钟</text>
+    </view>
+    <view class="summary-item">
+      <text class="sum-label">平均每次</text>
+      <text class="sum-value">{{summary.avgDuration}}分钟</text>
+    </view>
+  </view>
+
+  <view class="card chart-card">
+    <view class="section-title">遛狗次数趋势</view>
+    <canvas canvas-id="walkChart" class="line-canvas"></canvas>
+  </view>
+
+  <view class="card detail-card">
+    <view class="section-title">详细记录</view>
+    <view wx:if="{{detailList.length === 0}}" class="empty-state">暂无记录</view>
+    <view class="detail-item" wx:for="{{detailList}}" wx:key="date">
+      <view class="detail-left">
+        <text class="detail-date">{{item.date}}</text>
+        <text class="detail-count">{{item.count}}次，共{{item.duration}}分钟</text>
+      </view>
+      <view class="detail-right">
+        <text class="detail-tag">{{item.tag}}</text>
+      </view>
+    </view>
+  </view>
+</view>

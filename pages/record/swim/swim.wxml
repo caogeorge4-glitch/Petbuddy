@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <text class="label">宠物</text>
+      <picker bindchange="onPetChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+        <view class="picker">{{petList[petIndex].name || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">游泳日期</text>
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="picker">{{form.date}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">时长（分钟，选填）</text>
+      <input type="digit" placeholder="例如：30" value="{{form.duration}}" bindinput="onInput" data-field="duration"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">备注</text>
+      <input placeholder="例如：表现很好，不怕水" value="{{form.note}}" bindinput="onInput" data-field="note"/>
+    </view>
+  </view>
+
+  <view class="btn-primary" bindtap="submit">保存</view>
+</view>

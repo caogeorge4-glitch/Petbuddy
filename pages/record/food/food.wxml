@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <text class="label">宠物</text>
+      <picker bindchange="onPetChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+        <view class="picker">{{petList[petIndex].name || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">食物类型</text>
+      <view class="radio-group">
+        <view class="radio-item {{form.foodType === 'dry' ? 'active' : ''}}" bindtap="setFoodType" data-val="dry">干粮</view>
+        <view class="radio-item {{form.foodType === 'wet' ? 'active' : ''}}" bindtap="setFoodType" data-val="wet">湿粮</view>
+        <view class="radio-item {{form.foodType === 'homemade' ? 'active' : ''}}" bindtap="setFoodType" data-val="homemade">自制</view>
+        <view class="radio-item {{form.foodType === 'snack' ? 'active' : ''}}" bindtap="setFoodType" data-val="snack">零食</view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">品牌（选填）</text>
+      <input placeholder="例如：渴望" value="{{form.brand}}" bindinput="onInput" data-field="brand"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">喂食量（g）</text>
+      <input type="digit" placeholder="0" value="{{form.amount}}" bindinput="onInput" data-field="amount"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">时间</text>
+      <picker mode="time" value="{{form.time}}" bindchange="onTimeChange">
+        <view class="picker">{{form.time}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">备注</text>
+      <input placeholder="可选" value="{{form.note}}" bindinput="onInput" data-field="note"/>
+    </view>
+  </view>
+
+  <view class="btn-primary" bindtap="submit">保存</view>
+</view>

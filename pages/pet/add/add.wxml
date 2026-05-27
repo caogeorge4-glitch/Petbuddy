@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item avatar-item">
+      <text class="label">宠物头像</text>
+      <view class="avatar-upload" bindtap="chooseAvatar">
+        <image wx:if="{{form.avatar}}" class="preview-avatar" src="{{form.avatar}}" mode="aspectFill"/>
+        <view wx:else class="upload-placeholder">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击选择或拍照</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">宠物昵称</text>
+      <input placeholder="例如：咪咪" value="{{form.name}}" bindinput="onInput" data-field="name"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">物种</text>
+      <view class="radio-group">
+        <view class="radio-item {{form.species === 'cat' ? 'active' : ''}}" bindtap="setSpecies" data-val="cat">🐱 猫咪</view>
+        <view class="radio-item {{form.species === 'dog' ? 'active' : ''}}" bindtap="setSpecies" data-val="dog">🐶 狗狗</view>
+        <view class="radio-item {{form.species === 'other' ? 'active' : ''}}" bindtap="setSpecies" data-val="other">🐰 其他</view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">品种</text>
+      <input placeholder="例如：布偶 / 柯基" value="{{form.breed}}" bindinput="onInput" data-field="breed"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">性别</text>
+      <view class="radio-group">
+        <view class="radio-item {{form.gender === 'male' ? 'active' : ''}}" bindtap="setGender" data-val="male">弟弟</view>
+        <view class="radio-item {{form.gender === 'female' ? 'active' : ''}}" bindtap="setGender" data-val="female">妹妹</view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">生日</text>
+      <picker mode="date" value="{{form.birthday}}" bindchange="onBirthdayChange">
+        <view class="picker">{{form.birthday || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">当前体重（kg）</text>
+      <input type="digit" placeholder="例如：4.5" value="{{form.weight}}" bindinput="onInput" data-field="weight"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">是否绝育</text>
+      <switch checked="{{form.sterilized}}" bindchange="onSterilizedChange" color="#FF9F43"/>
+    </view>
+  </view>
+
+  <view class="btn-primary" bindtap="submit">保存</view>
+</view>

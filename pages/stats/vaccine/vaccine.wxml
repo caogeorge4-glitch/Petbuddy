@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 顶部汇总 -->
+  <view class="card summary-card">
+    <view class="summary-item">
+      <text class="sum-label">已接种疫苗</text>
+      <text class="sum-value">{{stats.completed}}</text>
+    </view>
+    <view class="summary-item">
+      <text class="sum-label">待接种</text>
+      <text class="sum-value" style="color: var(--danger);">{{stats.pending}}</text>
+    </view>
+    <view class="summary-item">
+      <text class="sum-label">已逾期</text>
+      <text class="sum-value" style="color: var(--danger);">{{stats.overdue}}</text>
+    </view>
+  </view>
+
+  <!-- 疫苗进度 -->
+  <view class="card">
+    <view class="section-title">💉 疫苗接种进度</view>
+    <view wx:if="{{vaccineList.length === 0}}" class="empty-state">暂无疫苗记录</view>
+    <view class="vaccine-list" wx:else>
+      <view class="vaccine-item {{item.status}}" wx:for="{{vaccineList}}" wx:key="_id">
+        <view class="vaccine-left">
+          <view class="status-dot {{item.status}}"></view>
+          <view class="vaccine-info">
+            <text class="vaccine-name">{{item.name}}</text>
+            <text class="vaccine-date">{{item.dateStr}}</text>
+          </view>
+        </view>
+        <view class="vaccine-right">
+          <text class="status-text {{item.status}}">{{item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 接种时间轴 -->
+  <view class="card">
+    <view class="section-title">📅 接种时间轴</view>
+    <view wx:if="{{timeline.length === 0}}" class="empty-state">暂无接种记录</view>
+    <view class="timeline" wx:else>
+      <view class="timeline-item" wx:for="{{timeline}}" wx:key="_id">
+        <view class="timeline-dot {{item.status}}"></view>
+        <view class="timeline-content">
+          <text class="timeline-name">{{item.name}}</text>
+          <text class="timeline-date">{{item.dateStr}}</text>
+          <text class="timeline-note" wx:if="{{item.note}}">{{item.note}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加疫苗按钮 -->
+  <view class="btn-primary" bindtap="goAddVaccine">添加疫苗记录</view>
+</view>

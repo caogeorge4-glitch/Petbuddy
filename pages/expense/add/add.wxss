@@ -1,0 +1,44 @@
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.category-item {
+  width: calc(33.33% - 11rpx);
+  background: var(--bg);
+  border-radius: 16rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.category-item text:first-child {
+  font-size: 40rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.cat-text {
+  font-size: 24rpx;
+  color: var(--text-sub);
+}
+
+.category-item.active {
+  background: rgba(255,159,67,0.1);
+  border-color: var(--primary);
+}
+
+.category-item.active .cat-text {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.amount-input {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: var(--primary);
+  border-bottom: 1rpx solid var(--border);
+  padding: 10rpx 0;
+}

@@ -1,0 +1,55 @@
+.schedule-list {
+  margin-top: 10rpx;
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.schedule-item:last-child {
+  border-bottom: none;
+}
+
+.schedule-item.completed .schedule-name {
+  text-decoration: line-through;
+  color: var(--text-sub);
+}
+
+.schedule-item.overdue .schedule-date {
+  color: var(--danger);
+}
+
+.schedule-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.schedule-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.schedule-info {
+  flex: 1;
+}
+
+.schedule-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  display: block;
+}
+
+.schedule-date {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  margin-top: 6rpx;
+  display: block;
+}

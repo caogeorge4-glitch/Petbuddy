@@ -1,0 +1,7 @@
+.amount-input {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: var(--primary);
+  border-bottom: 1rpx solid var(--border);
+  padding: 10rpx 0;
+}

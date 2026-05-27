@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/pet/add/add",
+    "pages/pet/detail/detail",
+    "pages/record/food/food",
+    "pages/record/poop/poop",
+    "pages/record/weight/weight",
+    "pages/record/walk/walk",
+    "pages/record/swim/swim",
+    "pages/calendar/calendar",
+    "pages/profile/profile",
+    "pages/expense/expense",
+    "pages/statistics/statistics",
+    "pages/stats/walk/walk",
+    "pages/stats/poop/poop",
+    "pages/stats/weight/weight",
+    "pages/stats/vaccine/vaccine"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF9F43",
+    "navigationBarTitleText": "Petbuddy",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF9F43",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/calendar/calendar",
+        "text": "日历",
+        "iconPath": "images/calendar.png",
+        "selectedIconPath": "images/calendar-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user-active.png"
+      }
+    ]
+  },
+  "cloud": true,
+  "sitemapLocation": "sitemap.json"
+}

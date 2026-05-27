@@ -1,0 +1,58 @@
+.detail-avatar {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 10rpx;
+  border: 6rpx solid var(--border);
+}
+
+.avatar-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--primary);
+  margin-bottom: 16rpx;
+}
+
+.detail-name {
+  text-align: center;
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.detail-meta {
+  text-align: center;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  color: var(--text-sub);
+  font-size: 30rpx;
+}
+
+.info-value {
+  color: var(--text-main);
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  border-radius: 40rpx;
+  padding: 24rpx 0;
+  text-align: center;
+  font-weight: 500;
+  margin: 40rpx 20rpx;
+}

@@ -1,0 +1,167 @@
+.summary-card {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  margin: 20rpx;
+}
+
+.summary-item {
+  flex: 1;
+}
+
+.sum-label {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.sum-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.chart-card {
+  text-align: center;
+  margin: 20rpx;
+}
+
+.pie-canvas {
+  width: 400rpx;
+  height: 400rpx;
+  margin: 20rpx auto;
+}
+
+.legend-list {
+  margin-top: 20rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  font-size: 26rpx;
+}
+
+.legend-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.legend-name {
+  width: 100rpx;
+  color: var(--text-sub);
+}
+
+.legend-percent {
+  flex: 1;
+  text-align: center;
+  font-weight: 500;
+}
+
+.legend-amount {
+  width: 120rpx;
+  text-align: right;
+  color: var(--text-main);
+}
+
+.line-canvas {
+  width: 100%;
+  height: 400rpx;
+  margin-top: 20rpx;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: white;
+  margin-top: 20rpx;
+}
+
+.filter-item {
+  color: var(--primary);
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.record-group {
+  margin: 20rpx;
+}
+
+.group-title {
+  font-size: 26rpx;
+  color: var(--text-sub);
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+.group-sum {
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.exp-icon {
+  width: 72rpx;
+  height: 72rpx;
+  background: var(--bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.exp-info {
+  flex: 1;
+}
+
+.exp-category {
+  font-size: 30rpx;
+  font-weight: 500;
+  display: block;
+}
+
+.exp-note {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  margin-top: 4rpx;
+  display: block;
+}
+
+.exp-amount {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.float-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 60rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255,159,67,0.4);
+}

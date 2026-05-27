@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <text class="label">宠物</text>
+      <picker bindchange="onPetChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+        <view class="picker">{{petList[petIndex].name || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">体重（kg）</text>
+      <input type="digit" placeholder="0.00" value="{{form.weight}}" bindinput="onInput" class="amount-input"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="picker">{{form.date}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="btn-primary" bindtap="submit">保存</view>
+</view>

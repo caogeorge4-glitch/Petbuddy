@@ -1,0 +1,100 @@
+.filter-card {
+  display: flex;
+  gap: 20rpx;
+}
+
+.filter-item {
+  flex: 1;
+}
+
+.filter-item .label {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.filter-item .picker {
+  font-size: 30rpx;
+  color: var(--text-main);
+  padding: 10rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.summary-card {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.summary-item {
+  flex: 1;
+}
+
+.sum-label {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.sum-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.chart-card {
+  text-align: center;
+}
+
+.line-canvas {
+  width: 100%;
+  height: 400rpx;
+  margin-top: 20rpx;
+}
+
+.detail-card {
+  padding: 30rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-left {
+  flex: 1;
+}
+
+.detail-date {
+  font-size: 28rpx;
+  font-weight: 500;
+  display: block;
+}
+
+.detail-count {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  margin-top: 6rpx;
+  display: block;
+}
+
+.detail-right {
+  text-align: right;
+}
+
+.detail-tag {
+  font-size: 24rpx;
+  color: var(--primary);
+  background: rgba(255,159,67,0.1);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}

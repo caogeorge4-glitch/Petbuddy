@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="filter-bar">
+    <picker bindchange="onRangeChange" value="{{rangeIndex}}" range="{{ranges}}">
+      <view class="filter-item">{{ranges[rangeIndex]}} ▼</view>
+    </picker>
+  </view>
+
+  <view class="card summary-card">
+    <view class="summary-item">
+      <text class="sum-label">总支出</text>
+      <text class="sum-value">¥{{summary.total}}</text>
+    </view>
+    <view class="summary-item">
+      <text class="sum-label">笔数</text>
+      <text class="sum-value">{{summary.count}}</text>
+    </view>
+    <view class="summary-item">
+      <text class="sum-label">日均</text>
+      <text class="sum-value">¥{{summary.avg}}</text>
+    </view>
+  </view>
+
+  <view class="card chart-card">
+    <view class="section-title">分类占比</view>
+    <canvas canvas-id="pieChart" class="pie-canvas"></canvas>
+    <view class="legend-list">
+      <view class="legend-item" wx:for="{{categoryData}}" wx:key="category">
+        <view class="legend-dot" style="background: {{item.color}}"></view>
+        <text class="legend-name">{{item.name}}</text>
+        <text class="legend-percent">{{item.percent}}%</text>
+        <text class="legend-amount">¥{{item.amount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card chart-card">
+    <view class="section-title">支出趋势</view>
+    <canvas canvas-id="lineChart" class="line-canvas"></canvas>
+  </view>
+</view>

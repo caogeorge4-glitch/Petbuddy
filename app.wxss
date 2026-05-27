@@ -1,0 +1,108 @@
+page {
+  --primary: #FF9F43;
+  --secondary: #2ECC71;
+  --danger: #E74C3C;
+  --bg: #F8F9FA;
+  --card-bg: #FFFFFF;
+  --text-main: #2C3E50;
+  --text-sub: #7F8C8D;
+  --border: #ECEFF1;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border-radius: 40rpx;
+  padding: 24rpx 0;
+  text-align: center;
+  font-weight: 500;
+  margin: 20rpx;
+}
+
+.btn-primary:active {
+  opacity: 0.9;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  margin-right: 10rpx;
+}
+
+.tag-primary { background: rgba(255,159,67,0.1); color: var(--primary); }
+.tag-success { background: rgba(46,204,113,0.1); color: var(--secondary); }
+.tag-warning { background: rgba(231,76,60,0.1); color: var(--danger); }
+
+.container {
+  padding-bottom: 40rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-sub);
+  margin-bottom: 16rpx;
+}
+
+input, .picker {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--border);
+  font-size: 32rpx;
+  color: var(--text-main);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+  color: var(--text-sub);
+  font-size: 28rpx;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20rpx;
+}
+
+.radio-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  background: var(--bg);
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: var(--text-sub);
+  border: 2rpx solid transparent;
+}
+
+.radio-item.active {
+  background: rgba(255,159,67,0.1);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 500;
+}

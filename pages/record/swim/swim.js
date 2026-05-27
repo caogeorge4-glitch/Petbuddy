@@ -1,0 +1,65 @@
+const db = wx.cloud.database();
+
+Page({
+  data: {
+    petList: [],
+    petIndex: 0,
+    form: {
+      petId: '',
+      date: '',
+      duration: '',
+      note: ''
+    }
+  },
+
+  onLoad() {
+    const today = new Date().toISOString().split('T')[0];
+    this.setData({ 'form.date': today });
+    this.loadPets();
+  },
+
+  async loadPets() {
+    const { data } = await db.collection('pets').get();
+    this.setData({ petList: data });
+    if (data.length > 0) {
+      this.setData({ 'form.petId': data[0]._id });
+    }
+  },
+
+  onPetChange(e) {
+    const idx = e.detail.value;
+    this.setData({ petIndex: idx, 'form.petId': this.data.petList[idx]._id });
+  },
+
+  onDateChange(e) {
+    this.setData({ 'form.date': e.detail.value });
+  },
+
+  onInput(e) {
+    const { field } = e.currentTarget.dataset;
+    this.setData({ [`form.${field}`]: e.detail.value });
+  },
+
+  async submit() {
+    const { form } = this.data;
+    if (!form.petId) return wx.showToast({ title: '请选择宠物', icon: 'none' });
+
+    wx.showLoading({ title: '保存中' });
+
+    try {
+      await db.collection('records').add({
+        data: {
+          petId: form.petId,
+          type: 'swim',
+          duration: form.duration ? parseFloat(form.duration) : 0,
+          note: form.note,
+          createTime: new Date(form.date + 'T12:00:00')
+        }
+      });
+      wx.showToast({ title: '已记录', icon: 'success' });
+      setTimeout(() => wx.navigateBack(), 800);
+    } catch (err) {
+      wx.showToast({ title: '保存失败', icon: 'none' });
+    }
+  }
+});

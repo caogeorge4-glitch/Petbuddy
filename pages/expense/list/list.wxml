@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="filter-bar">
+    <picker bindchange="onMonthChange" value="{{monthIndex}}" range="{{months}}">
+      <view class="filter-item">{{months[monthIndex]}} ▼</view>
+    </picker>
+    <view class="total-box">
+      <text class="total-label">本月支出</text>
+      <text class="total-amount">¥{{monthTotal}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{list.length === 0}}">
+    <view class="empty-state">本月还没有记账哦~</view>
+  </view>
+
+  <view class="record-group" wx:for="{{groupedList}}" wx:key="date">
+    <view class="group-title">{{item.date}} <text class="group-sum">¥{{item.dayTotal}}</text></view>
+    <view class="expense-item" wx:for="{{item.items}}" wx:key="_id" wx:for-item="exp">
+      <view class="exp-icon">{{exp.icon}}</view>
+      <view class="exp-info">
+        <text class="exp-category">{{exp.categoryText}}</text>
+        <text class="exp-note" wx:if="{{exp.note}}">{{exp.note}}</text>
+      </view>
+      <view class="exp-amount">-¥{{exp.amount}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="float-btn" bindtap="goAdd">+</view>

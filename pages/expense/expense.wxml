@@ -1,0 +1,61 @@
+<view class="container">
+  <!-- 顶部统计卡片 -->
+  <view class="card summary-card">
+    <view class="summary-item">
+      <text class="sum-label">本月支出</text>
+      <text class="sum-value">¥{{monthTotal}}</text>
+    </view>
+    <view class="summary-item">
+      <text class="sum-label">总笔数</text>
+      <text class="sum-value">{{summary.count}}</text>
+    </view>
+    <view class="summary-item">
+      <text class="sum-label">日均</text>
+      <text class="sum-value">¥{{summary.avg}}</text>
+    </view>
+  </view>
+
+  <!-- 图表区域 -->
+  <view class="card chart-card">
+    <view class="section-title">分类占比</view>
+    <canvas canvas-id="pieChart" class="pie-canvas"></canvas>
+    <view class="legend-list">
+      <view class="legend-item" wx:for="{{categoryData}}" wx:key="category">
+        <view class="legend-dot" style="background: {{item.color}}"></view>
+        <text class="legend-name">{{item.name}}</text>
+        <text class="legend-percent">{{item.percent}}%</text>
+        <text class="legend-amount">¥{{item.amount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card chart-card">
+    <view class="section-title">支出趋势</view>
+    <canvas canvas-id="lineChart" class="line-canvas"></canvas>
+  </view>
+
+  <!-- 明细列表 -->
+  <view class="filter-bar">
+    <picker bindchange="onMonthChange" value="{{monthIndex}}" range="{{months}}">
+      <view class="filter-item">{{months[monthIndex]}} ▼</view>
+    </picker>
+  </view>
+
+  <view class="card" wx:if="{{list.length === 0}}">
+    <view class="empty-state">本月还没有记账哦~</view>
+  </view>
+
+  <view class="record-group" wx:for="{{groupedList}}" wx:key="date">
+    <view class="group-title">{{item.date}} <text class="group-sum">¥{{item.dayTotal}}</text></view>
+    <view class="expense-item" wx:for="{{item.items}}" wx:key="_id" wx:for-item="exp">
+      <view class="exp-icon">{{exp.icon}}</view>
+      <view class="exp-info">
+        <text class="exp-category">{{exp.categoryText}}</text>
+        <text class="exp-note" wx:if="{{exp.note}}">{{exp.note}}</text>
+      </view>
+      <view class="exp-amount">-¥{{exp.amount}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="float-btn" bindtap="goAdd">+</view>

@@ -1,0 +1,168 @@
+.summary-card {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.summary-item {
+  flex: 1;
+}
+
+.sum-label {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.sum-value {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.vaccine-list {
+  margin-top: 10rpx;
+}
+
+.vaccine-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.vaccine-item:last-child {
+  border-bottom: none;
+}
+
+.vaccine-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.status-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.status-dot.completed {
+  background: #2ECC71;
+}
+
+.status-dot.pending {
+  background: #FF9F43;
+}
+
+.status-dot.overdue {
+  background: #E74C3C;
+}
+
+.vaccine-info {
+  flex: 1;
+}
+
+.vaccine-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  display: block;
+}
+
+.vaccine-date {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  margin-top: 6rpx;
+  display: block;
+}
+
+.vaccine-right {
+  text-align: right;
+}
+
+.status-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-text.completed {
+  color: #2ECC71;
+  background: rgba(46,204,113,0.1);
+}
+
+.status-text.pending {
+  color: #FF9F43;
+  background: rgba(255,159,67,0.1);
+}
+
+.status-text.overdue {
+  color: #E74C3C;
+  background: rgba(231,76,60,0.1);
+}
+
+.timeline {
+  margin-top: 10rpx;
+  padding-left: 20rpx;
+}
+
+.timeline-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-left: 4rpx solid var(--border);
+  padding-left: 30rpx;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  position: absolute;
+  left: -10rpx;
+  top: 28rpx;
+}
+
+.timeline-dot.completed {
+  background: #2ECC71;
+}
+
+.timeline-dot.pending {
+  background: #FF9F43;
+}
+
+.timeline-dot.overdue {
+  background: #E74C3C;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  display: block;
+}
+
+.timeline-date {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  margin-top: 6rpx;
+  display: block;
+}
+
+.timeline-note {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  margin-top: 8rpx;
+  display: block;
+  background: var(--bg);
+  padding: 10rpx 16rpx;
+  border-radius: 12rpx;
+}

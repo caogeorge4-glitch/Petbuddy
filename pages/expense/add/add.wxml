@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <text class="label">选择宠物</text>
+      <picker bindchange="onPetChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+        <view class="picker">{{petList[petIndex].name || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">消费分类</text>
+      <view class="category-grid">
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="value"
+          class="category-item {{form.category === item.value ? 'active' : ''}}"
+          bindtap="selectCategory"
+          data-value="{{item.value}}"
+        >
+          <text>{{item.icon}}</text>
+          <text class="cat-text">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">金额（元）</text>
+      <input type="digit" placeholder="0.00" value="{{form.amount}}" bindinput="onAmountInput" class="amount-input"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">消费日期</text>
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="picker">{{form.date}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">商家/医院（选填）</text>
+      <input placeholder="例如：瑞鹏宠物医院" value="{{form.merchant}}" bindinput="onMerchantInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">备注</text>
+      <input placeholder="买了什么？" value="{{form.note}}" bindinput="onNoteInput"/>
+    </view>
+  </view>
+
+  <view class="btn-primary" bindtap="submit">保存记录</view>
+</view>

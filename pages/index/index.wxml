@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="pet-switcher">
+    <scroll-view scroll-x class="pet-list">
+      <view 
+        wx:for="{{petList}}" 
+        wx:key="_id"
+        class="pet-item {{currentPetId === item._id ? 'active' : ''}}"
+        bindtap="onSwitchPet"
+        data-id="{{item._id}}"
+      >
+        <image class="pet-avatar" src="{{item.avatar || '/images/default-pet.png'}}" />
+        <text class="pet-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+    <view class="add-pet" bindtap="goAddPet">+</view>
+  </view>
+
+  <view class="card pet-card" wx:if="{{currentPet}}">
+    <view class="pet-header">
+      <image class="pet-avatar-large" src="{{currentPet.avatar || '/images/default-pet.png'}}" />
+      <view class="pet-info">
+        <text class="pet-name-large">{{currentPet.name}}</text>
+        <view class="pet-meta">
+          <text class="tag tag-primary">{{currentPet.species === 'cat' ? '猫咪' : '狗狗'}}</text>
+          <text class="tag tag-success">{{currentPet.breed}}</text>
+          <text class="tag">{{currentPet.age}}岁</text>
+        </view>
+        <text class="pet-weight">当前体重：{{currentPet.weight || '--'}} kg</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card reminder-card" wx:if="{{nextReminder}}">
+    <view class="section-title">
+      <text>⏰ 即将到期</text>
+    </view>
+    <view class="reminder-item">
+      <view class="reminder-info">
+        <text class="reminder-type">{{nextReminder.type === 'vaccine' ? '疫苗' : '驱虫'}}</text>
+        <text class="reminder-name">{{nextReminder.name}}</text>
+      </view>
+      <view class="reminder-countdown {{nextReminder.days <= 7 ? 'urgent' : ''}}">
+        还有 {{nextReminder.days}} 天
+      </view>
+    </view>
+  </view>
+
+  <view class="card quick-actions">
+    <view class="section-title">⚡ 快速记录</view>
+    <view class="action-grid">
+      <view class="action-item" bindtap="goRecord" data-type="food">
+        <view class="action-icon" style="background: #FFF3E0;">🍖</view>
+        <text>饮食</text>
+      </view>
+      <view class="action-item" bindtap="goRecord" data-type="poop">
+        <view class="action-icon" style="background: #E8F5E9;">💩</view>
+        <text>便便</text>
+      </view>
+      <view class="action-item" bindtap="goRecord" data-type="weight">
+        <view class="action-icon" style="background: #E3F2FD;">⚖️</view>
+        <text>测体重</text>
+      </view>
+      <view class="action-item" bindtap="goRecord" data-type="walk">
+        <view class="action-icon" style="background: #F1F8E9;">🦮</view>
+        <text>遛狗</text>
+      </view>
+      <view class="action-item" bindtap="goRecord" data-type="swim">
+        <view class="action-icon" style="background: #E0F7FA;">🏊</view>
+        <text>游泳</text>
+      </view>
+      <view class="action-item" bindtap="goExpense">
+        <view class="action-icon" style="background: #FFF8E1;">💰</view>
+        <text>记账</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card today-records">
+    <view class="section-title">
+      <text>📋 今日记录</text>
+      <text class="record-count" wx:if="{{todayRecords.length > 0}}">共 {{todayRecords.length}} 条</text>
+    </view>
+    <view wx:if="{{todayRecords.length === 0}}" class="empty-state">
+      今天还没有记录哦，快去记一笔吧~
+    </view>
+    <view wx:else class="record-list">
+      <view class="record-item" wx:for="{{todayRecords}}" wx:key="_id">
+        <view class="record-time">{{item.time}}</view>
+        <view class="record-content">
+          <text class="record-type">{{item.typeText}}</text>
+          <text class="record-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

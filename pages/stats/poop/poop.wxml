@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="card filter-card">
+    <view class="filter-item">
+      <text class="label">宠物</text>
+      <picker bindchange="onPetChange" value="{{petIndex}}" range="{{petList}}" range-key="name">
+        <view class="picker">{{petList[petIndex].name || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+        <view class="picker">{{selectedDate}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card today-card">
+    <view class="section-title">{{selectedDate}} 便便情况</view>
+    <view wx:if="{{todayRecords.length === 0}}" class="empty-state">当天暂无记录</view>
+    <view wx:else class="today-list">
+      <view class="today-item" wx:for="{{todayRecords}}" wx:key="_id">
+        <view class="time-badge">{{item.time}}</view>
+        <view class="poop-info">
+          <view class="status-bar">
+            <view class="status-fill" style="width: {{item.status * 20}}%; background: {{item.statusColor}}"></view>
+          </view>
+          <text class="status-text">状态 {{item.status}}/5 - {{item.statusText}}</text>
+          <text class="poop-color" wx:if="{{item.color}}">颜色：{{item.colorText}}</text>
+          <text class="poop-abnormal" wx:if="{{item.abnormal}}">⚠️ 异常</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card chart-card">
+    <view class="section-title">近7天便便状态趋势</view>
+    <canvas canvas-id="poopChart" class="line-canvas"></canvas>
+  </view>
+
+  <view class="card calendar-card">
+    <view class="section-title">便便日历</view>
+    <view class="calendar-grid">
+      <view class="calendar-header">
+        <text wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="calendar-body">
+        <view 
+          class="calendar-day {{item.hasRecord ? 'has-record' : ''}} {{item.isToday ? 'today' : ''}}" 
+          wx:for="{{calendarDays}}" 
+          wx:key="date"
+          bindtap="onDayClick"
+          data-date="{{item.date}}"
+        >
+          <text class="day-num">{{item.day}}</text>
+          <view wx:if="{{item.avgStatus > 0}}" class="status-dot" style="background: {{item.statusColor}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
